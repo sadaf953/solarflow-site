@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://qduonewmquwayrnwyzvc.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#FF8A00" />
+<title>SolarFlow in 2 minutes</title>
+<link rel="icon" href="../apple-touch-icon.png" />
+<style>
+  :root { --orange:#FF8A00; --ink:#1d2433; --muted:#5b6475; --line:#e6e8ee; --bg:#f6f7fb; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:20px 16px 40px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  header img { width:34px; height:34px; border-radius:8px; }
+  header b { font-size:20px; }
+  h1 { font-size:22px; margin:4px 0 2px; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .player { position:relative; background:#000; border-radius:12px; overflow:hidden;
+    aspect-ratio:16/9; box-shadow:0 6px 24px rgba(0,0,0,.15); }
+  video { width:100%; height:100%; display:block; background:#000; }
+  .rotate { display:none; align-items:center; gap:10px; margin:0 0 12px; padding:10px 12px;
+    background:#fff4e5; border:1px solid #ffd59e; border-radius:10px; font-size:15px; }
+  .rotate .ic { font-size:24px; display:inline-block; animation:turn 2.4s ease-in-out infinite; }
+  .rotate button { margin-left:auto; border:0; background:none; color:var(--muted); font-size:20px; cursor:pointer; }
+  @keyframes turn { 0%,30% { transform:rotate(0) } 60%,100% { transform:rotate(90deg) } }
+  @media (orientation:portrait) and (max-width:820px) { .rotate.on { display:flex; } }
+  .fs { margin-top:10px; border:1px solid var(--line); background:#fff; border-radius:8px;
+    padding:8px 12px; font-size:14px; cursor:pointer; display:none; }
+  @media (max-width:820px) { .fs { display:inline-block; } }
+  .choice { position:absolute; inset:0; display:none; flex-direction:column; align-items:center;
+    justify-content:center; gap:14px; background:rgba(14,18,28,.88); color:#fff; text-align:center; padding:16px; }
+  .choice.on { display:flex; }
+  .choice h2 { margin:0; font-size:clamp(18px,3.4vw,28px); }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .btn { border:0; border-radius:10px; padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer; }
+  .yes { background:var(--orange); color:#fff; }
+  .no { background:#fff; color:var(--ink); }
+  .replay { background:none; color:#cfd5e2; border:0; text-decoration:underline; cursor:pointer; font-size:14px; }
+  .below { margin-top:16px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:12px;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .below span { color:var(--muted); }
+  .below .btn { padding:9px 16px; font-size:15px; }
+  .below .no { border:1px solid var(--line); }
+  .done { margin-top:16px; padding:18px; background:#fff; border:1px solid var(--line); border-radius:12px; display:none; }
+  .done.on { display:block; }
+  .done h3 { margin:0 0 6px; }
+  .reasons { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .reasons button { border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:7px 14px; cursor:pointer; font-size:14px; }
+  .reasons button.picked { background:var(--ink); color:#fff; border-color:var(--ink); }
+  a.demo { color:var(--orange); font-weight:600; }
+  footer { margin-top:28px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="../apple-touch-icon.png" alt="" /><b>SolarFlow</b></header>
+  <h1>SolarFlow in 2 minutes</h1>
+  <p class="sub">The CRM for rooftop solar installers: lead to PM Surya Ghar subsidy, in one place.</p>
+
+  <div class="rotate" id="rotate">
+    <span class="ic">📱</span>
+    <span>Turn your phone sideways for a bigger, clearer video.</span>
+    <button type="button" id="rotateClose" aria-label="Close">×</button>
+  </div>
+
+  <div class="player">
+    <video id="v" controls playsinline preload="metadata" poster="../video/solarflow-tour-laptop.jpg">
+      <source src="../video/solarflow-tour-laptop.mp4" type="video/mp4" />
+    </video>
+    <div class="choice" id="choice">
+      <h2>Would SolarFlow help your business?</h2>
+      <div class="btns">
+        <button class="btn yes" data-answer="interested">Yes, I'm interested</button>
+        <button class="btn no" data-answer="not_interested">Not interested</button>
+      </div>
+      <button class="replay" id="replay" type="button">Watch again</button>
+    </div>
+  </div>
+  <button class="fs" id="fs" type="button">⛶ Full screen</button>
+
+  <div class="below" id="below">
+    <span>Seen enough?</span>
+    <button class="btn yes" data-answer="interested">Interested</button>
+    <button class="btn no" data-answer="not_interested">Not interested</button>
+  </div>
+
+  <div class="done" id="doneYes">
+    <h3>Thank you!</h3>
+    <p>Sadaf from Deeproot Systems will get in touch with you shortly to show you SolarFlow with your own stages.</p>
+    <p>Want to look around first? <a class="demo" id="demoLink" href="../">Open the live demo →</a></p>
+  </div>
+  <div class="done" id="doneNo">
+    <h3>Thanks for watching.</h3>
+    <p>We won't follow up about this. If you have a second, what's the main reason?</p>
+    <div class="reasons">
+      <button type="button">Already use software</button>
+      <button type="button">Too expensive</button>
+      <button type="button">Not the right time</button>
+      <button type="button">Not a solar installer</button>
+      <button type="button">Other</button>
+    </div>
+  </div>
+
+  <footer>Deeproot Systems · deeprootsystems.in</footer>
+</main>
+<script>
+(function () {
+  var SB_URL = 'https://qduonewmquwayrnwyzvc.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFkdW9uZXdtcXV3YXlybnd5enZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkzODgzMjksImV4cCI6MjEwNDk2NDMyOX0.4rfB2qyDjTQW2342Xdqf7EDm9Hp47CS0MG24eLzpbNI'; // publishable (anon) key, public by design
+  var VALID = /^[a-f0-9]{10}$/;
+  var code = (new URLSearchParams(location.search).get('c') || '').trim().toLowerCase();
+  if (!VALID.test(code)) code = '';
+  if (code) { try { localStorage.setItem('solarflow_client_code', code); } catch (e) {} }
+
+  var sent = {};
+  function log(event, note) {
+    if (!code) return;
+    var key = event + '|' + (note || '');
+    if (sent[key]) return; sent[key] = 1;
+    try {
+      fetch(SB_URL + '/rest/v1/rpc/log_link_event', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+        body: JSON.stringify({ p_code: code, p_event: event, p_page: note || 'watch' })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var v = document.getElementById('v');
+  var choice = document.getElementById('choice');
+  var rotate = document.getElementById('rotate');
+  var answered = false;
+
+  log('watch_open');
+  if (code) document.getElementById('demoLink').href = '../?c=' + code;
+
+  // Phones held upright: suggest turning sideways.
+  var isTouch = window.matchMedia('(pointer: coarse)').matches;
+  if (isTouch) rotate.classList.add('on');
+  document.getElementById('rotateClose').onclick = function () { rotate.classList.remove('on'); };
+
+  // Full screen + landscape lock where the phone allows it.
+  document.getElementById('fs').onclick = function () {
+    var el = v;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      Promise.resolve(req.call(el)).then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+      }).catch(function () {});
+    } else if (el.webkitEnterFullscreen) { el.webkitEnterFullscreen(); } // iPhone
+    v.play().catch(function () {});
+  };
+
+  v.addEventListener('play', function () { log('video_play'); choice.classList.remove('on'); });
+  v.addEventListener('timeupdate', function () {
+    if (v.duration && v.currentTime / v.duration >= 0.5) log('video_half');
+  });
+  v.addEventListener('ended', function () {
+    log('video_end');
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    if (!answered) choice.classList.add('on');
+  });
+  document.getElementById('replay').onclick = function () { v.currentTime = 0; v.play().catch(function () {}); };
+
+  function answer(a) {
+    answered = true;
+    log(a, 'at ' + Math.round(v.currentTime || 0) + 's');
+    v.pause();
+    choice.classList.remove('on');
+    document.getElementById('below').style.display = 'none';
+    document.getElementById(a === 'interested' ? 'doneYes' : 'doneNo').classList.add('on');
+    document.getElementById(a === 'interested' ? 'doneNo' : 'doneYes').classList.remove('on');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-answer]'), function (b) {
+    b.onclick = function () { answer(b.getAttribute('data-answer')); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.reasons button'), function (b) {
+    b.onclick = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.reasons button'), function (x) { x.classList.remove('picked'); });
+      b.classList.add('picked');
+      log('reason', b.textContent);
+    };
+  });
+})();
+</script>
+</body>
+</html>
