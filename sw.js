@@ -14,7 +14,7 @@
  *   so the UI can show a "New version available" prompt.
  */
 
-const VERSION = "ef631418776f"
+const VERSION = "52fa585c2cf8"
 const PRECACHE = [
   "./",
   "./index.html",
@@ -25,8 +25,8 @@ const PRECACHE = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./apple-touch-icon.png",
-  "./assets/index--ycI3x4q.css",
-  "./assets/index-DixxxfKv.js"
+  "./assets/index-CxhcBduJ.js",
+  "./assets/index-DAi7Mkz8.css"
 ]
 
 const CACHE_PREFIX = 'solarflow-'
