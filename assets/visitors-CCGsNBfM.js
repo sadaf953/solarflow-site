@@ -1,0 +1,1 @@
+import{o as s}from"./index-BMP1p6VD.js";const h=s("ChevronLeft",[["path",{d:"m15 18-6-6 6-6",key:"1wnfg3"}]]);const n=s("ChevronRight",[["path",{d:"m9 18 6-6-6-6",key:"mthhwq"}]]),e=t=>/^anon\.[^@]*@solarflow\.demo$/i.test(t||""),a=(t,o)=>e(t?.email)&&t?.id!==o,c=(t,o)=>(t||[]).filter(i=>!a(i,o));export{n as C,h as a,a as b,e as i,c as w};

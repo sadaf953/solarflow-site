@@ -14,7 +14,7 @@
  *   which it does when a reload cannot lose anyone's work (safeReload.js).
  */
 
-const VERSION = "cf346620267a"
+const VERSION = "020f5e0bfbf2"
 const PRECACHE = [
   "./",
   "./index.html",
@@ -25,8 +25,8 @@ const PRECACHE = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./apple-touch-icon.png",
-  "./assets/index-B3i4FAwT.css",
-  "./assets/index-Fr6I9eE2.js"
+  "./assets/index-BMP1p6VD.js",
+  "./assets/index-BjAgsNc8.css"
 ]
 
 const CACHE_PREFIX = 'solarflow-'
