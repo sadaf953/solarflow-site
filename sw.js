@@ -11,10 +11,10 @@
  * - Navigations are network-first; when offline we show offline.html.
  * - Hashed build assets (assets/*) are cache-first; they are immutable.
  * - A new worker waits until the page asks it to take over (SKIP_WAITING),
- *   so the UI can show a "New version available" prompt.
+ *   which it does when a reload cannot lose anyone's work (safeReload.js).
  */
 
-const VERSION = "efa654babc02"
+const VERSION = "cf346620267a"
 const PRECACHE = [
   "./",
   "./index.html",
@@ -25,8 +25,8 @@ const PRECACHE = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./apple-touch-icon.png",
-  "./assets/index-BjcONgTW.js",
-  "./assets/index-C-PzA3t8.css"
+  "./assets/index-B3i4FAwT.css",
+  "./assets/index-Fr6I9eE2.js"
 ]
 
 const CACHE_PREFIX = 'solarflow-'
@@ -46,7 +46,7 @@ self.addEventListener('install', (event) => {
       cache.addAll(PRECACHE.map((path) => new Request(scopeUrl(path), { cache: 'reload' }))),
     ),
   )
-  // No skipWaiting() here on purpose: updates wait for the user's tap.
+  // No skipWaiting() here on purpose: the page decides when (registerSW.js).
 })
 
 self.addEventListener('activate', (event) => {
